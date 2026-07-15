@@ -7,6 +7,8 @@ option go_package = "github.com/iosdevsx/protos/gen/go/sso/v1;ssov1";
 service AuthService {
   rpc Register(RegisterRequest) returns (RegisterResponse);
   rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Refresh(RefreshRequest) returns (RefreshResponse);
+  rpc Logout(LogoutRequest) returns (LogoutResponse);
   rpc IsAdmin(IsAdminRequest) returns (IsAdminResponse);
 }
 
@@ -37,3 +39,18 @@ message IsAdminRequest {
 message IsAdminResponse {
   bool is_admin = 1;
 }
+
+message RefreshRequest {
+  string refresh_token = 1;
+}
+
+message RefreshResponse {
+  string token = 1;
+  string refresh_token = 2;
+}
+
+message LogoutRequest {
+  string refresh_token = 1;
+}
+
+message LogoutResponse {}
